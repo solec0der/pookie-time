@@ -1,0 +1,11 @@
+{
+  "firestore": {
+    "rules": "firestore.rules"
+  },
+  "storage": [
+    {
+      "rules": "storage.rules",
+      "bucket": "pookie-time.firebasestorage.app"
+    }
+  ]
+}

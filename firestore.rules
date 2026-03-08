@@ -1,0 +1,70 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Helper function to check if user is linked to another user
+    function isLinkedTo(userId) {
+      return request.auth != null && 
+        exists(/databases/$(database)/documents/users/$(request.auth.uid)) &&
+        get(/databases/$(database)/documents/users/$(request.auth.uid)).data.linkedTo == userId;
+    }
+    
+    // Helper function to check if authenticated
+    function isAuthenticated() {
+      return request.auth != null;
+    }
+    
+    // Users collection - users can read/write their own profile and read their partner's
+    match /users/{userId} {
+      allow read: if isAuthenticated() && 
+        (request.auth.uid == userId || isLinkedTo(userId));
+      allow write: if isAuthenticated() && request.auth.uid == userId;
+    }
+    
+    // Invites collection
+    match /invites/{inviteId} {
+      // Anyone can read (needed to validate invite tokens)
+      allow read: if true;
+      // Only the creator can write (handled by API)
+      allow write: if isAuthenticated();
+    }
+    
+    // Shifts collection - authenticated users can read/write
+    // (Since this is a couple's app, both users share the same shifts data)
+    match /shifts/{shiftId} {
+      allow read, write: if isAuthenticated();
+    }
+    
+    // Settings collection - authenticated users can read/write
+    match /settings/{settingId} {
+      allow read, write: if isAuthenticated();
+    }
+
+    // Memories collection - authenticated users can read/write
+    match /memories/{memoryId} {
+      allow read, write: if isAuthenticated();
+      
+      // Messages subcollection for memory chat
+      match /messages/{messageId} {
+        allow read, write: if isAuthenticated();
+      }
+    }
+
+    // Date ideas collection - authenticated users can read/write
+    match /dateIdeas/{ideaId} {
+      allow read, write: if isAuthenticated();
+    }
+
+    // Plans collection - authenticated users can read/write
+    match /plans/{planId} {
+      allow read, write: if isAuthenticated();
+    }
+
+    // iCal Links collection
+    // Read allowed for anyone (API validates tokens without user auth)
+    // Write only for authenticated users
+    match /icalLinks/{linkId} {
+      allow read: if true;
+      allow write: if isAuthenticated();
+    }
+  }
+}

@@ -1,0 +1,30 @@
+[debug] [2025-12-15T12:28:26.844Z] ----------------------------------------------------------------------
+[debug] [2025-12-15T12:28:26.845Z] Command:       /Users/yh/.nvm/versions/node/v22.6.0/bin/node /Users/yh/.nvm/versions/node/v22.6.0/bin/firebase deploy --only storage
+[debug] [2025-12-15T12:28:26.846Z] CLI Version:   13.34.0
+[debug] [2025-12-15T12:28:26.846Z] Platform:      darwin
+[debug] [2025-12-15T12:28:26.846Z] Node Version:  v22.6.0
+[debug] [2025-12-15T12:28:26.846Z] Time:          Mon Dec 15 2025 13:28:26 GMT+0100 (Central European Standard Time)
+[debug] [2025-12-15T12:28:26.846Z] ----------------------------------------------------------------------
+[debug] 
+[debug] [2025-12-15T12:28:26.847Z] >>> [apiv2][query] GET https://firebase-public.firebaseio.com/cli.json [none]
+[debug] [2025-12-15T12:28:26.930Z] > command requires scopes: ["email","openid","https://www.googleapis.com/auth/cloudplatformprojects.readonly","https://www.googleapis.com/auth/firebase","https://www.googleapis.com/auth/cloud-platform"]
+[debug] [2025-12-15T12:28:26.930Z] > authorizing via signed-in user (yh.yannick.huggler@gmail.com)
+[debug] [2025-12-15T12:28:26.930Z] [iam] checking project pookie-time for permissions ["firebase.projects.get","firebaserules.releases.create","firebaserules.releases.update","firebaserules.rulesets.create"]
+[debug] [2025-12-15T12:28:26.930Z] Checked if tokens are valid: true, expires at: 1765804774455
+[debug] [2025-12-15T12:28:26.930Z] Checked if tokens are valid: true, expires at: 1765804774455
+[debug] [2025-12-15T12:28:26.930Z] >>> [apiv2][query] POST https://cloudresourcemanager.googleapis.com/v1/projects/pookie-time:testIamPermissions [none]
+[debug] [2025-12-15T12:28:26.930Z] >>> [apiv2][(partial)header] POST https://cloudresourcemanager.googleapis.com/v1/projects/pookie-time:testIamPermissions x-goog-quota-user=projects/pookie-time
+[debug] [2025-12-15T12:28:26.930Z] >>> [apiv2][body] POST https://cloudresourcemanager.googleapis.com/v1/projects/pookie-time:testIamPermissions {"permissions":["firebase.projects.get","firebaserules.releases.create","firebaserules.releases.update","firebaserules.rulesets.create"]}
+[debug] [2025-12-15T12:28:27.217Z] <<< [apiv2][status] GET https://firebase-public.firebaseio.com/cli.json 200
+[debug] [2025-12-15T12:28:27.217Z] <<< [apiv2][body] GET https://firebase-public.firebaseio.com/cli.json {"cloudBuildErrorAfter":1594252800000,"cloudBuildWarnAfter":1590019200000,"defaultNode10After":1594252800000,"minVersion":"3.0.5","node8DeploysDisabledAfter":1613390400000,"node8RuntimeDisabledAfter":1615809600000,"node8WarnAfter":1600128000000}
+[debug] [2025-12-15T12:28:27.672Z] <<< [apiv2][status] POST https://cloudresourcemanager.googleapis.com/v1/projects/pookie-time:testIamPermissions 200
+[debug] [2025-12-15T12:28:27.672Z] <<< [apiv2][body] POST https://cloudresourcemanager.googleapis.com/v1/projects/pookie-time:testIamPermissions {"permissions":["firebase.projects.get","firebaserules.releases.create","firebaserules.releases.update","firebaserules.rulesets.create"]}
+[info] 
+[info] === Deploying to 'pookie-time'...
+[info] 
+[info] i  deploying storage 
+[info] i  firebase.storage: checking storage.rules for compilation errors... 
+[debug] [2025-12-15T12:28:27.676Z] Checked if tokens are valid: true, expires at: 1765804774455
+[debug] [2025-12-15T12:28:27.676Z] Checked if tokens are valid: true, expires at: 1765804774455
+[debug] [2025-12-15T12:28:27.676Z] >>> [apiv2][query] POST https://firebaserules.googleapis.com/v1/projects/pookie-time:test [none]
+[debug] [2025-12-15T12:28:27.676Z] >>> [apiv2][body] POST https://firebaserules.googleapis.com/v1/projects/pookie-time:test [omitted]
